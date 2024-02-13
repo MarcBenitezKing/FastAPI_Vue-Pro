@@ -28,6 +28,7 @@
         :favorites="favorites"
       />
     </nav>
+    <!-- <MessageArea /> -->
     <div class="container-fluid mt-5" style="margin-left: 10%">
       <div
         class="row"
@@ -154,18 +155,18 @@
 
 <script>
 import NavBar from '../components/MyNavbar.vue'
+// import MessageArea from '@/views/MessageAreaVue.vue'
 import errorHandlingMixin from '../errorHandlingMixin'
 import config from '@/config'
 
 export default {
   components: {
     NavBar
+    // MessageArea
   },
   props: ['profile'],
   data() {
     return {
-      item: null,
-      itemId: this.itemId,
       backendEndpoint: `${config.backendEndpoint}`
     }
   },
