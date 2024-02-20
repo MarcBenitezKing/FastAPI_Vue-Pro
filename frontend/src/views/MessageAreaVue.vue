@@ -10,28 +10,6 @@
       text-align: center;
     "
   >
-    <nav
-      class="navbar navbar-expand-lg bg-white sticky-top navbar-light shadow-lg"
-      style="
-        height: 4em;
-        margin-left: 0;
-        margin-right: 0;
-        align-items: center;
-        text-align: center;
-      "
-    >
-      <NavBar
-        :cart="cart"
-        :favorites="favorites"
-        :total="total"
-        :user="user"
-        :user_id="user_id"
-        :profile="profile"
-        @addToCart="addToCart"
-        @removeFromCart="removeFromCart"
-        @redirectToItemFromNavbar="redirectToItemFromNavbar"
-      />
-    </nav>
     <div
       class="toast"
       id="cartToast"
@@ -41,8 +19,8 @@
       data-bs-autohide="false"
       style="
         position: fixed;
-        top: 12%;
-        right: 5%;
+        top: 11%;
+        right: 0;
         transform: translate(0, -50%);
         width: 250px;
         z-index: 1000;
@@ -54,50 +32,73 @@
         style="font-weight: 900; font: 1.1em"
       ></div>
     </div>
-    <!-- <div class="message-area">ON SALE OFFERS TODAY</div> -->
     <div class="container" style="margin-top: 2%">
-      <!-- <span class="badge bg-danger" style="margin-top: 2%; font-size: 1em"
-        >Sale %
-      </span> -->
       <carousel
         :products="groupedProducts"
         carouselId="discount-products-carousel"
       />
-      <!-- <span class="badge bg-danger" style="margin-top: 2%; font-size: 1em"
-        >Laptops
-      </span> -->
+      <div
+        class="container"
+        style="font-size: 1.3em; text-align: left; margin-bottom: 1%"
+      >
+        <b>Laptops</b>
+      </div>
       <carousel
         :products="groupedlaptops"
         carouselId="laptop-products-carousel"
       />
+      <div
+        class="container"
+        style="font-size: 1.3em; text-align: left; margin-bottom: 1%"
+      >
+        <b>Tablets</b>
+      </div>
       <carousel
         :products="groupedTablets"
         carouselId="laptop-products-carousel"
       />
+      <div
+        class="container"
+        style="font-size: 1.3em; text-align: left; margin-bottom: 1%"
+      >
+        <b>Smartphones</b>
+      </div>
       <carousel
         :products="groupedSmartphones"
-        carouselId="laptop-products-carousel"
+        carouselId="smartphones-products-carousel"
       />
+      <div
+        class="container"
+        style="font-size: 1.3em; text-align: left; margin-bottom: 1%"
+      >
+        <b>Smartwatches</b>
+      </div>
       <carousel
         :products="groupedSmartwatches"
-        carouselId="laptop-products-carousel"
+        carouselId="smartwatches-products-carousel"
       />
+      <div
+        class="container"
+        style="font-size: 1.3em; text-align: left; margin-bottom: 1%"
+      >
+        <b>TV's</b>
+      </div>
       <carousel :products="groupedTV" carouselId="laptop-products-carousel" />
     </div>
   </div>
 </template>
 
 <script>
-// import ProductList from '@/components/ProductList.vue'
 import Carousel from '@/views/CarouselVue.vue'
-import NavBar from '../components/MyNavbar.vue'
+// import CarouselMain from '@/views/CarouselMain.vue'
+// import NavBar from '../components/MyNavbar.vue'
 import config from '@/config'
 // import axios from 'axios'
 /* global bootstrap */
 
 export default {
   components: {
-    NavBar,
+    // NavBar,
     Carousel
   },
   props: ['profile'],
