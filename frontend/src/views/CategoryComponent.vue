@@ -299,7 +299,7 @@
         </div>
       </div>
       <template v-if="selectedProducts && selectedProducts.length > 0">
-        <div class="product-list" id="mycard">
+        <div class="product-list" id="mycard" style="margin-top: 3%">
           <transition-group name="product-fade">
             <ProductList
               v-for="product in selectedProducts"
@@ -323,7 +323,7 @@
       </template>
       <template v-else>
         <div style="align-items: center; margin-left: 10%">
-          <img :src="require('@/assets/no_result.gif')" />
+          <img :src="require('@/assets/loading.gif')" />
         </div>
       </template>
     </div>
@@ -589,7 +589,7 @@ export default {
       this.$store.dispatch('updateInputs')
     },
     scrollToTop() {
-      document.body.scrollIntoView({ behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: 'auto' })
     },
     addToCart(product) {
       this.$store.dispatch('addToCart', product)
